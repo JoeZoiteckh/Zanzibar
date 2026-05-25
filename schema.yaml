@@ -1,0 +1,553 @@
+openapi: 3.0.3
+info:
+  title: Zanzibar API
+  version: 1.0.0
+  description: API for Zanzibar
+paths:
+  /api/dining/section/one/item/update/{time}/:
+    get:
+      operationId: dining_section_one_item_update_retrieve
+      description: Fetch the details of dining section one (S1) Item Details
+      summary: Retrieve Dining Section One Item Details (Owner)
+      parameters:
+      - in: path
+        name: time
+        schema:
+          type: string
+        required: true
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+                  message: Section One Retrieved Successfully
+                  data:
+                    section: S1
+                    title: Dining Title
+                    descrription: Dining description
+                    image: Image URL
+                    file: File URL
+                    dining_details:
+                    - dining_time: string
+                      title: string
+                      description: string
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                example:
+                  not_found_error:
+                    summary: Dining Object Not Found
+                    description: This error occurs when the requested dining object
+                      does not exist.
+                    value:
+                      success: false
+                      message: Dining Object Does Not Exist
+                  unexpected_error:
+                    summary: Unexpected Error
+                    description: This error occurs when an unknown issue arises.
+                    value:
+                      success: false
+                      message: An unexpected error occurred.
+          description: ''
+    post:
+      operationId: dining_section_one_item_update_create
+      parameters:
+      - in: path
+        name: time
+        schema:
+          type: string
+        required: true
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/dining/section/one/update/:
+    get:
+      operationId: dining_section_one_update_retrieve
+      description: Fetch the details of Dining Section One.
+      summary: Retrieve Section One Details (Owner)
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+                  message: Section One Data Retrieved Successfully
+                  data:
+                    section: S1
+                    title: str
+                    description: str
+                    image: Image URL
+                    file: File URL
+                    dining_time:
+                    - name: str
+                      time: time
+                    - name: str
+                      time: time
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                example:
+                  not_found_error:
+                    summary: Dining Object Not Found
+                    description: This error occurs when the requested dining object
+                      does not exist.
+                    value:
+                      success: false
+                      message: Dining Object Does Not Exist
+                  unexpected_error:
+                    summary: Unexpected Error
+                    description: This error occurs when an unknown issue arises.
+                    value:
+                      success: false
+                      message: An unexpected error occurred.
+          description: ''
+    post:
+      operationId: dining_section_one_update_create
+      description: Update the details of Dining Section One.
+      summary: Update Section One Details (Owner)
+      tags:
+      - Dining Page
+      requestBody:
+        content:
+          application/json:
+            schema:
+              example:
+                title: New Title (str)
+                description: Updated Description (str)
+                image: binary image data (file)
+                file: binary file data (file)
+          multipart/form-data:
+            schema:
+              example:
+                title: New Title (str)
+                description: Updated Description (str)
+                image: uploaded image file (file)
+                file: uploaded file (file)
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+                  message: Dining Section One Details Updated Successfully
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                example:
+                  not_found_error:
+                    summary: Dining Object Not Found
+                    description: This error occurs when the requested dining object
+                      does not exist.
+                    value:
+                      success: false
+                      message: Dining Object Does Not Exist
+                  unexpected_error:
+                    summary: Unexpected Error
+                    description: This error occurs when an unknown issue arises.
+                    value:
+                      success: false
+                      message: An unexpected error occurred.
+          description: ''
+  /api/dining/section/one/view/:
+    get:
+      operationId: dining_section_one_view_retrieve
+      description: Fetch the details of dining section one (S1) including section
+        details and dining details.
+      summary: Retrieve Dining Section One Details (User)
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+                  message: Section One Retrieved Successfully
+                  data:
+                    section: S1
+                    title: Dining Title
+                    descrription: Dining description
+                    image: Image URL
+                    file: File URL
+                    dining_details:
+                    - dining_time: string
+                      title: string
+                      description: string
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                example:
+                  not_found_error:
+                    summary: Dining Object Not Found
+                    description: This error occurs when the requested dining object
+                      does not exist.
+                    value:
+                      success: false
+                      message: Dining Object Does Not Exist
+                  unexpected_error:
+                    summary: Unexpected Error
+                    description: This error occurs when an unknown issue arises.
+                    value:
+                      success: false
+                      message: An unexpected error occurred.
+          description: ''
+  /api/dining/section/three/item/update/{time}/:
+    get:
+      operationId: dining_section_three_item_update_retrieve
+      parameters:
+      - in: path
+        name: time
+        schema:
+          type: string
+        required: true
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: dining_section_three_item_update_create
+      parameters:
+      - in: path
+        name: time
+        schema:
+          type: string
+        required: true
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/dining/section/three/view/:
+    get:
+      operationId: dining_section_three_view_retrieve
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: dining_section_three_view_create
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/dining/section/two/update/{id}/:
+    get:
+      operationId: dining_section_two_update_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: dining_section_two_update_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/dining/section/two/view/:
+    get:
+      operationId: dining_section_two_view_retrieve
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: dining_section_two_view_create
+      tags:
+      - Dining Page
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/wellness/gallery/:
+    get:
+      operationId: wellness_gallery_retrieve
+      description: Fetch the details of the wellness page gallery.
+      summary: Retrieve Wellness Page Gallery (User and Owner)
+      tags:
+      - wellness
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+                  message: Wellness Page Gallery Retrieved Successfully
+                  data:
+                    navbar: W
+                    title: Spa & retreat
+                    images:
+                    - order: int
+                      image: Image URL
+                    - order: int
+                      image: Image URL
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                example:
+                  success: false
+                  message: An unexpected error occurred.
+          description: ''
+    post:
+      operationId: wellness_gallery_create
+      tags:
+      - wellness
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+servers:
+- url: http://44.225.235.191
+  description: Development Server
